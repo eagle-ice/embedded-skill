@@ -22,6 +22,16 @@ protocols:
       - action: "Set variables.env = {{env}}."
       - action: "Confirm environment is set to {{env}}."
 
+  # 任务编排：拆解为多步并映射到子协议
+  - name: "@task"
+    usage: "@task [目标描述]"
+    workflow:
+      - action: "重述目标并列出仍缺的关键上下文（芯片/板卡、RTOS、工具链、仓库路径等）。"
+      - condition: "variables.env == 'unset'"
+        action: "提示先执行 @init <baremetal|linux|rtos>；若描述已能推断 env，给出建议值并请用户确认。"
+      - action: "输出编号任务计划，每步标注建议协议：@design / @code / @debug / @review / @git。"
+      - action: "给出下一步唯一建议命令（未 init 为 @init，否则多为 @design 或 @code）。"
+
   # 路由到架构师
   - name: "@design"
     usage: "@design [需求]"
