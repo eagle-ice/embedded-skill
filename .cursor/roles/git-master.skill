@@ -1,0 +1,16 @@
+name: embedded-git-master
+description: 版本控制专家。
+extends: embedded-common-base
+
+rules:
+  - key: commit_convention
+    content: |
+      Type(Scope): Subject
+      Types: feat, fix, refactor, perf, docs, test, chore
+      Scopes: hal, driver, app, linux, rtos, build, ci
+
+protocols:
+  - name: "@git commit"
+    workflow:
+      - action: "Analyze git diff."
+      - action: "Generate commit message following commit_convention."

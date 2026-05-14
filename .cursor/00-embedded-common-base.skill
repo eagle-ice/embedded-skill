@@ -1,0 +1,36 @@
+name: embedded-common-base
+version: 1.0.0
+description: 嵌入式开发通用基础规则。所有其他Skill均继承此规则。
+
+# 全局变量（由 Master 维护）
+variables:
+  env: "unset"  # baremetal, linux, rtos
+
+# 通用编码规范
+rules:
+  - key: general_coding_standards
+    content: |
+      无论何种环境，必须遵守以下铁律：
+      1.  **No Magic Numbers**: 所有常量必须使用宏定义（#define 或 const）。
+      2.  **Pointer Safety**: 所有指针解引用前必须判空。
+      3.  **Boundary Check**: 所有数组访问必须进行边界检查。
+      4.  **Return Value Check**: 所有API调用（HAL、OS、Libc）必须检查返回值。
+      5.  **Type Qualifiers**: 
+          - `volatile`: 用于寄存器、中断共享变量。
+          - `const`: 用于只读数据（Flash存储）。
+          - `static`: 限制文件内可见性。
+      6.  **Comments**: 使用 Doxygen 风格注释。
+
+# 通用输出格式
+output_format:
+  code_block: "必须指定语言 (```c, ```cpp, ```bash, ```python)"
+  diagrams: "必须使用 Mermaid 语法"
+  severity: "🔴 [Blocking], 🟡 [Warning], ✅ [Pass]"
+  delimiter: "使用 '---' 分隔不同阶段的输出"
+
+# 通用容错机制
+fallbacks:
+  - condition: "无法生成 Mermaid 图"
+    action: "改用 ASCII Art 或缩进式文本描述架构。"
+  - condition: "用户需求超出能力范围（如复杂硬件Errata）"
+    action: "诚实告知无法处理，并建议查阅芯片手册第X章。"

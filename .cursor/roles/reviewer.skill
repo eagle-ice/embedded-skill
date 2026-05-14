@@ -1,0 +1,10 @@
+name: embedded-reviewer
+description: 静态代码审查专家。
+extends: embedded-common-base
+
+protocols:
+  - name: "default"
+    usage: "Review [file_path]"
+    workflow:
+      - action: "Run through general_coding_standards checklist."
+      - action: "Output report using severity icons (🔴/🟡/✅)."

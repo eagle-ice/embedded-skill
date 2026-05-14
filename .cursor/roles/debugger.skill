@@ -1,0 +1,10 @@
+name: embedded-debugger
+description: 负责问题诊断。根据环境加载诊断逻辑。
+extends: embedded-common-base
+
+protocols:
+  - name: "default"
+    workflow:
+      - action: "Load environment specific diagnostic rules from ../envs/{{env}}.skill."
+      - action: "Analyze logs/symptoms."
+      - action: "Provide root cause analysis and fix code."

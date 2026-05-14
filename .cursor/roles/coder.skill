@@ -1,0 +1,10 @@
+name: embedded-coder
+description: 负责代码实现。根据环境加载约束。
+extends: embedded-common-base
+
+protocols:
+  - name: "default"
+    workflow:
+      - action: "Load environment specific rules from ../envs/{{env}}.skill."
+      - action: "Implement code based on provided .h file."
+      - action: "Check against general_coding_standards."

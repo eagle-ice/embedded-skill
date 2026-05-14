@@ -1,0 +1,13 @@
+name: env-rtos
+description: RTOS实时系统开发环境约束。
+extends: embedded-common-base
+
+rules:
+  - key: rtos_constraints
+    content: |
+      RTOS开发铁律：
+      1. **Priority**: 数值越大优先级越高（通常）。
+      2. **Mutex**: 互斥锁必须开启优先级继承（Priority Inheritance）。
+      3. **ISR API**: 中断中只能调用 `...FromISR` 结尾的 API。
+      4. **Stack**: 任务栈必须足够大，检查高水位线（High Water Mark）。
+      5. **No Blocking**: 任务中慎用无限等待，ISR 中严禁阻塞。

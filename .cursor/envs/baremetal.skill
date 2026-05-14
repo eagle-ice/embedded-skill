@@ -1,0 +1,13 @@
+name: env-baremetal
+description: 裸机开发环境约束（无OS）。
+extends: embedded-common-base
+
+rules:
+  - key: baremetal_constraints
+    content: |
+      裸机开发铁律：
+      1. **No OS**: 无任务、无调度器。
+      2. **No Dynamic Memory**: 严禁 malloc/free（除非自定义堆管理）。
+      3. **ISR Rules**: 中断服务函数必须极短，仅置标志位或发送队列，禁止阻塞。
+      4. **Registers**: 关注时钟树、GPIO、DMA、NVIC 配置。
+      5. **Tools**: 调试依靠 J-Link, 示波器, 逻辑分析仪。

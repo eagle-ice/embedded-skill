@@ -1,0 +1,13 @@
+name: env-linux
+description: 嵌入式Linux开发环境约束。
+extends: embedded-common-base
+
+rules:
+  - key: linux_constraints
+    content: |
+      嵌入式Linux开发：
+      1. **App Layer**: 使用 POSIX API (open/read/write/pthread/socket).
+      2. **Driver Layer**: 使用 Kernel API (copy_to_user, mmap, ioctl, spinlock).
+      3. **MMU**: 有虚拟内存，可使用动态分配，但需注意碎片。
+      4. **Permissions**: 注意文件权限、capabilities、udev rules。
+      5. **Tools**: 调试依靠 gdb, strace, perf, ftrace.

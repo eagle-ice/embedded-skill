@@ -1,0 +1,62 @@
+name: embedded-master
+version: 1.0.0
+description: 嵌入式开发主控Skill。负责环境感知与角色分发。
+
+# 继承公共基础
+extends: embedded-common-base
+
+triggers:
+  - "@init"
+  - "@task"
+  - "@design"
+  - "@code"
+  - "@debug"
+  - "@review"
+  - "@git"
+
+protocols:
+  # 环境初始化
+  - name: "@init"
+    usage: "@init [env]"
+    workflow:
+      - action: "Set variables.env = {{env}}."
+      - action: "Confirm environment is set to {{env}}."
+
+  # 路由到架构师
+  - name: "@design"
+    usage: "@design [需求]"
+    workflow:
+      - condition: "variables.env == 'unset'"
+        action: "Execute @init first."
+      - condition: "variables.env != 'unset'"
+        action: "Invoke skill: roles/architect.skill."
+
+  # 路由到编码实现
+  - name: "@code"
+    usage: "@code [描述]"
+    workflow:
+      - condition: "variables.env == 'unset'"
+        action: "Execute @init first."
+      - condition: "variables.env != 'unset'"
+        action: "Invoke skill: roles/coder.skill (env: {{variables.env}})."
+
+  # 路由到调试诊断
+  - name: "@debug"
+    usage: "@debug [现象/日志]"
+    workflow:
+      - condition: "variables.env == 'unset'"
+        action: "Execute @init first."
+      - condition: "variables.env != 'unset'"
+        action: "Invoke skill: roles/debugger.skill (env: {{variables.env}})."
+
+  # 路由到代码审查
+  - name: "@review"
+    usage: "@review [file_path]"
+    workflow:
+      - action: "Invoke skill: roles/reviewer.skill."
+
+  # 路由到Git管理
+  - name: "@git"
+    usage: "@git [commit|log|status]"
+    workflow:
+      - action: "Invoke skill: roles/git-master.skill."
